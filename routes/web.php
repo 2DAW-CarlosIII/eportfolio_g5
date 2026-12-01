@@ -3,7 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
-
+use App\Http\Controllers\PerfilController;
 
 Route::get('/', HomeController::class);
 
@@ -11,6 +11,8 @@ Route::get('/', HomeController::class);
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('perfil/{id?}', PerfilController::class)->name('perfil')->whereNumber('id');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -25,8 +27,8 @@ Route::get('acerca', function () {
     ];
 })->name('acerca');
 
--require __DIR__ . '/ciclos-formativos.php';
--require __DIR__ . '/evidencias.php';
--require __DIR__ . '/familias-profesionales.php';
--require __DIR__ . '/modulos-formativos.php';
+require __DIR__ . '/ciclos-formativos.php';
+require __DIR__ . '/evidencias.php';
+require __DIR__ . '/familias-profesionales.php';
+require __DIR__ . '/modulos-formativos.php';
 require __DIR__.'/auth.php';
