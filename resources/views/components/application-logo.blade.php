@@ -1,0 +1,1 @@
+<img src="{{ asset('sendit/images/favico.png') }}" alt="eportoflio" {{ $attributes }}>
