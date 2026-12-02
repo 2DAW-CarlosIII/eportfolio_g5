@@ -8,6 +8,20 @@
         <a href="{{ route('familias-profesionales.index') }}" class="hover:underline">Familias Profesionales</a>
         <a href="{{ route('ciclos-formativos.index') }}" class="hover:underline">Ciclos Formativos</a>
         <a href="{{ route('modulos-formativos.index') }}" class="hover:underline">Modulos Formativos</a>
+        
+        @auth
+            <span>{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="hover:underline">Salir</button>
+            </form>
+        @endauth
+
+        @guest
+            <a href="{{ route('login') }}" class="hover:underline">Entrar</a>
+            <a href="{{ route('register') }}" class="hover:underline">Registrarse</a>
+        @endguest
+        
       </nav>
       <a href="" class="text-sm py-1 px-4 border rounded-xl">
         Contact
