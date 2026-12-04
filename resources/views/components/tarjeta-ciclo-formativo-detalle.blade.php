@@ -18,9 +18,11 @@
             <p><strong>Descripción</strong> {{ $cicloFormativo['descripcion'] }}</p>
 
             <div class="flex gap-3 pt-2">
+                @auth
                 <x-sendit.boton :href="route('ciclos-formativos.edit', $id)">
                     Editar Ciclo Formativo
                 </x-sendit.boton>
+                @endauth
                 <x-sendit.boton :href="route('ciclos-formativos.index')" alt>
                     Volver al listado
                 </x-sendit.boton>
