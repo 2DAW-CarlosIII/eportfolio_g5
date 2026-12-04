@@ -9,6 +9,9 @@
             <li>Todavía no hay Evidencias.</li>
         @endforelse
     </ul>
-
+    @auth
+        
+    
     <a href="{{ route('evidencias.create') }}" class="hover:underline">Añadir evidencia</a>
+    @endauth
 </x-layout>

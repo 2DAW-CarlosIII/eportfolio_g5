@@ -12,7 +12,15 @@
             <p><strong>Url: </strong> <a href="{{ $evidencia['url'] }}" target="_blank" class="text-blue-500 hover:underline">Ver evidencia</a></p>
             <p><strong>Descripción: </strong> {{ $evidencia['descripcion'] }}</p>
             <x-estado-evidencia :evidencia="$evidencia" :id="$id"/>
-            <a href="{{ route('evidencias.edit', ['id' => $id]) }}" class="text-blue-500 hover:underline">Editar evidencia</a>
-            <a href="{{ route('evidencias.index') }}" class="text-gray-500 hover:underline">Volver al listado</a>
+
+            @auth
+            <x-sendit.boton
+                :href="route('evidencias.edit', ['id' => $id])"
+            >Editar evidencia</x-sendit.boton>
+            @endauth
+
+            <x-sendit.boton
+                :href="route('evidencias.index')"
+            alt>Volver al listado</x-sendit.boton>
         </div>
     </li>

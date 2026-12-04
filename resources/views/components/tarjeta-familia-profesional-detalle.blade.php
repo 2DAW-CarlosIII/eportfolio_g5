@@ -10,9 +10,11 @@
             <p><strong>Descripción</strong> {{ $familiaProfesional['descripcion'] }}</p>
 
             <div class="flex gap-3 pt-2">
-                <x-sendit.boton :href="route('familias-profesionales.edit', $id)">
-                    Editar Familia Profesional
-                </x-sendit.boton>
+                @auth
+                    <x-sendit.boton :href="route('familias-profesionales.edit', $id)">
+                        Editar Familia Profesional
+                    </x-sendit.boton>
+                @endauth
                 <x-sendit.boton :href="route('familias-profesionales.index')" alt>
                     Volver al listado
                 </x-sendit.boton>

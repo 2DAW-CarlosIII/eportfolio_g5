@@ -9,19 +9,29 @@
         <a href="{{ route('ciclos-formativos.index') }}" class="hover:underline">Ciclos Formativos</a>
         <a href="{{ route('modulos-formativos.index') }}" class="hover:underline">Modulos Formativos</a>
       </nav>
-      <a href="" class="text-sm py-1 px-4 border rounded-xl">Contact</a>
 
-      @guest
-        <a href="{{ route('login') }}" class="text-sm py-1 px-4 border rounded-xl">Entrar</a>
-        <a href="{{ route('register') }}" class="text-sm py-1 px-4 border rounded-xl">Registrarse</a>
-      @endguest
-
-      @auth
-        <span class="text-sm py-1 px-4 border rounded-xl">{{ auth()->user()->name }}</span>
+      <div class="flex items-center gap-2">
+        @auth
+        <span class="text-gray-600">{{ auth()->user()->name }}</span>
         <form method="POST" action="{{ route('logout') }}">
           @csrf
-          <button type="submit" class="text-sm py-1 px-4 border rounded-xl">Salir</button>
+          <button type="submit" class="text-gray-600 hover:text-gray-900">Salir</button>
         </form>
-      @endauth
+        @endauth
+
+        @guest
+          <a href="{{ route('login') }}" class="text-sm py-1 px-4 border rounded-xl">
+          Entrar
+          </a>
+          <a href="{{ route('register') }}" class="text-sm py-1 px-4 border rounded-xl">
+          Registrarse
+          </a>
+        @endguest
+        
+
+        <a href="" class="text-sm py-1 px-4 border rounded-xl bg-white text-black">
+          Contact
+        </a>
+      </div>
     </div>
 </nav>

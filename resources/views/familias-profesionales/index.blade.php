@@ -1,7 +1,9 @@
 <x-layout titulo="Familias profesionales">
-    <x-sendit.boton :href="route('familias-profesionales.create')">
-                    Añadir Familia Profesional
-    </x-sendit.boton>
+    @auth
+        <x-sendit.boton :href="route('familias-profesionales.create')">
+            Añadir Familia Profesional
+        </x-sendit.boton>
+    @endauth
     <br>
     <br>
     <ul class="grid gap-4 sm:grid-cols-2">

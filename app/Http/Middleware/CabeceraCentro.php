@@ -16,8 +16,9 @@ class CabeceraCentro
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
+
         $response->headers->set('X-Centro', config('eportfolio.centro'));
-        
+
         return $response;
     }
 }

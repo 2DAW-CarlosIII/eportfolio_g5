@@ -31,4 +31,20 @@ Route::get('acerca', function () {
         "aplicacion" => config('app.name'),
         "centro" => config('eportfolio.centro'),
     ];
+<<<<<<< HEAD
 })->name('acerca');
+=======
+})->name('acerca');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+>>>>>>> 65f7f89db2b928f2eb758e453bb945e97ab88bdb
