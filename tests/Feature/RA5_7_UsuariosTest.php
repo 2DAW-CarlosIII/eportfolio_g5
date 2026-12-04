@@ -109,11 +109,7 @@ class RA5_7_UsuariosTest extends TestCase
     /** Sin sesión, el listado y el detalle del recurso siguen respondiendo. */
     private function comprobarPublicas(string $recurso): void
     {
-<<<<<<< HEAD
-        foreach (["/{$recurso}", "/{$recurso}/show/0"] as $direccion) {
-=======
         foreach (["/{$recurso}", "/{$recurso}/show/" . $this->idEn($recurso, 0)] as $direccion) {
->>>>>>> 65f7f89db2b928f2eb758e453bb945e97ab88bdb
             $this->assertSame(200, $this->get($direccion)->getStatusCode(), "Sin sesión, {$direccion} debe seguir siendo pública: no le apliques auth.");
         }
     }

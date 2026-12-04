@@ -7,11 +7,7 @@
         "dev": "vite"
     },
     "devDependencies": {
-<<<<<<< HEAD
-        "@tailwindcss/forms": "^0.5.11",
-=======
         "@tailwindcss/forms": "^0.5.2",
->>>>>>> 65f7f89db2b928f2eb758e453bb945e97ab88bdb
         "@tailwindcss/vite": "^4.0.0",
         "alpinejs": "^3.4.2",
         "autoprefixer": "^10.4.2",
