@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('modulos_formativos', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('ciclo_formativo_id');
+            $table->foreignId('ciclo_formativo_id');
             $table->string('nombre',100);
             $table->string('codigo',100);
             $table->integer('horas_totales');
             $table->string('curso_escolar', 100)->nullable();
             $table->string('centro', 100)->nullable();
-            $table->unsignedBigInteger('docente_id')->nullable();
+            $table->foreignId('docente_id')->nullable();
             $table->text('descripcion')->nullable();
             $table->timestamps();
         });
