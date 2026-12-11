@@ -6,10 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Evidencia extends Model
 {
-    protected $fillable = [
-        'nombre',
-        'descripcion',
-        'archivo',
-        'tarea_id',
-    ];
+    protected $table = 'evidencias';
+
+    protected $fillable = ['estudiante_id', 'tarea_id', 'url', 'descripcion', 'estado_validacion'];
 }

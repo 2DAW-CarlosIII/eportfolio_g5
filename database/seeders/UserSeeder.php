@@ -17,6 +17,6 @@ class UserSeeder extends Seeder
             'name' => 'Ana López', 'nombre' => 'Ana', 'apellidos' => 'López',
             'email' => 'ana.lopez@eportfolio.test', 'password' => 'ana-secreta',
         ]);
-        User::factory(3)->create();                // los otros tres docentes
+        User::factory(3)->create();                
     }
 }

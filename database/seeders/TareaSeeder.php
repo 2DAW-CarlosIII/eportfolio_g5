@@ -30,8 +30,8 @@ private array $data = [
         ];
     public function run(): void
     {
-
-        foreach ($data as $item) {
+        
+        foreach ($this->data as $item) {
             Tarea::create($item);
         }
     }
