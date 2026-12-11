@@ -3,6 +3,11 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Tarea;
+use App\Models\CicloFormativo;
+use App\Models\ModuloFormativo;
+use App\Models\Evidencia;
+use App\Models\FamiliaProfesional;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
