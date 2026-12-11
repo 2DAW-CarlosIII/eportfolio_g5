@@ -8,4 +8,12 @@ class Tarea extends Model
 {
     protected $fillable = ['fecha_apertura', 'fecha_cierre', 'activo', 'observaciones'];
 
+    protected function casts(): array
+    {
+        return [
+            'fecha_apertura' => 'datetime',
+            'fecha_cierre' => 'datetime',
+            'activo' => 'boolean',
+        ];
+    }
 }

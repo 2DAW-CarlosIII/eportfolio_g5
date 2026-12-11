@@ -4,10 +4,10 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Tarea;
-use App\Models\CicloFormativo;
-use App\Models\ModuloFormativo;
 use App\Models\Evidencia;
 use App\Models\FamiliaProfesional;
+use App\Models\CicloFormativo;
+use App\Models\ModuloFormativo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,11 +20,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+       
+        $this->call([
+            UserSeeder::class,
+            TareaSeeder::class,
+            EvidenciaSeeder::class,
+            FamiliaProfesionalSeeder::class,
+            CicloFormativoSeeder::class,
+            ModuloFormativoSeeder::class,
         ]);
     }
 }

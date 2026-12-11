@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Evidencia;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class EvidenciaSeeder extends Seeder
 {
@@ -11,8 +13,11 @@ class EvidenciaSeeder extends Seeder
      * Run the database seeds.
      */
     public function run(): void
-    {
+    {   
+        Schema::disableForeignKeyConstraints();
         Evidencia::truncate();
+        Schema::enableForeignKeyConstraints();
+
         foreach ($this->evidencias as $evidencia) {
             Evidencia::create($evidencia);
         }
