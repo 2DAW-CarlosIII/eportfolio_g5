@@ -2,6 +2,7 @@
     'moduloFormativo' => [],
     'defaultCentro' => '',
     'boton' => 'Guardar cambios',
+    'codigoCiclo' => null,
 ])
 
 <div class="space-y-4">
@@ -11,7 +12,7 @@
             type="text"
             id="codigo_ciclo"
             name="codigo_ciclo"
-            value="{{ old('codigo_ciclo', data_get($moduloFormativo, 'codigo_ciclo', '')) }}"
+            value="{{ old('codigo_ciclo', $codigoCiclo ?? data_get($moduloFormativo, 'codigo_ciclo', '')) }}"
             required
             @class(['mt-1 block w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo'), 'border-gray-300' => ! $errors->has('codigo_ciclo')])
         >

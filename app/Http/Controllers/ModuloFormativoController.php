@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 
 use App\Http\Requests\ModuloFormativoRequest;
+use App\Models\CicloFormativo;
 use App\Models\ModuloFormativo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,10 @@ class ModuloFormativoController extends Controller
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
 
-        return view('modulos-formativo.show', ['moduloFormativo' => $moduloFormativo, 'id' => $moduloFormativo->id]);
+        $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
+
+        return view('modulos-formativo.show', ['moduloFormativo' => $moduloFormativo, 'id' => $moduloFormativo->id, 'codigoCiclo' => $codigoCiclo,
+        ]);
     }
 
     public function create(): View
@@ -40,7 +44,9 @@ class ModuloFormativoController extends Controller
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
 
-        return view('modulos-formativo.edit', ['moduloFormativo' => $moduloFormativo, 'id' => $moduloFormativo->id]);
+        $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
+
+        return view('modulos-formativo.edit', ['moduloFormativo' => $moduloFormativo, 'id' => $moduloFormativo->id, 'codigoCiclo' => $codigoCiclo]);
     }
 
     public function store(ModuloFormativoRequest $request): RedirectResponse
@@ -54,7 +60,7 @@ class ModuloFormativoController extends Controller
     {
         $datos = $request->validated();
 
-        abort_unless(isset($this->modulosFormativos[$id]), 404);
+        ModuloFormativo::findOrFail($id);
 
         return redirect()->route('modulos-formativos.show', $id)->with('mensaje', 'Módulo formativo «' . $datos['nombre'] . '» actualizado.');
     }

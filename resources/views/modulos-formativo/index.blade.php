@@ -4,7 +4,7 @@
             Añadir módulo formativo
         </x-sendit.boton>
     @endauth
-    <p class="mb-4 font-semibold">Total de horas: {{ $horas }}</p>
+    <p class="mb-4 font-semibold">Módulos: {{ $modulosFormativos->count() }} · Total de horas: {{ $horas }}</p>
     <ul class="grid gap-4 sm:grid-cols-2">
     @forelse ($modulosFormativos as $moduloFormativo)
     <x-tarjeta-modulo-formativo-listado :moduloFormativo="$moduloFormativo" :id="$moduloFormativo->id" />
