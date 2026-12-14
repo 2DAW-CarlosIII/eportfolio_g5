@@ -6,8 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class FamiliaProfesional extends Model
 {
-    protected $fillable = ['nombre', 'codigo', 'descripcion'];
-
     protected $table = 'familias_profesionales';
 
+    protected $fillable = [
+        'codigo',
+        'nombre',
+        'descripcion',
+    ];
 }
