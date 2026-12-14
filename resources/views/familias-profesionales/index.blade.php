@@ -19,7 +19,6 @@
     @empty
         <li>Todavía no hay Familias Profesionales.</li>
     @endforelse
-        <h2 class="text-xl font-bold mt-4">{{ $familiaProfesional->nombre }}</h2>
     </ul>
 </x-layout>
 
