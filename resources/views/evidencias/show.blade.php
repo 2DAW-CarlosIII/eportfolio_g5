@@ -1,3 +1,3 @@
-<x-layout :titulo="'Evidencia ' . $id" :id="$id">
-    <x-tarjeta-evidencia-detalle :evidencia="$evidencia" :id="$id"/>
+<x-layout :titulo="'Evidencia ' . $evidencia->id" :id="$evidencia->id">
+    <x-tarjeta-evidencia-detalle :evidencia="$evidencia" :id="$evidencia->id"/>
 </x-layout>
