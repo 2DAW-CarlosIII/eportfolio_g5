@@ -16,5 +16,6 @@ class ModuloFormativo extends Model
         'curso_escolar',
         'centro',
         'descripcion',
+        'ciclo_formativo_id',
     ];
 }
