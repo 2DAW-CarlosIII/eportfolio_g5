@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
     public function run(): void 
     {
         User::factory()->create([
-            'name' => 'Ana Lopez',
+            'name' => 'Ana López',
             'email' => 'ana.lopez@eportfolio.test',
             'password' => 'ana-secreta',
         ]);
