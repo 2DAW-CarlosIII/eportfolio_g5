@@ -14,5 +14,6 @@ class CicloFormativo extends Model
         'codigo',
         'nombre',
         'descripcion',
+        'familia_profesional_id',
     ];
 }
