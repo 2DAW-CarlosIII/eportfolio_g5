@@ -12,14 +12,15 @@ class FamiliaProfesionalController extends Controller
 
     public function index(Request $request): View
     {
-        $familiasProfesionales = FamiliaProfesional::orderBy('nombre')->get();
+        $consulta = FamiliaProfesional::orderBy('nombre');
 
         if ($request->filled('buscar')) {
-            $familiasProfesionales = FamiliaProfesional::where('nombre', 'like', '%' . $request->input('buscar') . '%')->orderBy('nombre')->get();
+            $consulta->where('nombre', 'like', '%' . $request->input('buscar') . '%');
         }
 
+
         return view('familias-profesionales.index', [
-            'familiasProfesionales' => $familiasProfesionales,
+            'familiasProfesionales' => $consulta->get(),
         ]);
     }
 
