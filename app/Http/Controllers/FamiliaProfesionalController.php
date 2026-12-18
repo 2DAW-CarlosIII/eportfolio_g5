@@ -12,7 +12,7 @@ class FamiliaProfesionalController extends Controller
 
     public function index(Request $request): View
     {
-        $consulta = FamiliaProfesional::orderBy('nombre');
+        $consulta = FamiliaProfesional::withCount('ciclos')->orderBy('nombre');
 
         if ($request->filled('buscar')) {
             $consulta->where('nombre', 'like', '%' . $request->input('buscar') . '%');
@@ -26,7 +26,7 @@ class FamiliaProfesionalController extends Controller
 
     public function show(int $id): View
     {
-        $familiaProfesional = FamiliaProfesional::findOrFail($id);
+        $familiaProfesional = FamiliaProfesional::with('ciclos')->findOrFail($id);
 
         return view('familias-profesionales.show', [
             'familiaProfesional' => $familiaProfesional,
