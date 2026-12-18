@@ -9,6 +9,13 @@
             <p><strong>Código</strong> {{ $familiaProfesional['codigo'] }}</p>
             <p><strong>Descripción</strong> {{ $familiaProfesional['descripcion'] }}</p>
 
+            <h3 class="text-xl font-semibold">Ciclos</h3>
+            @forelse ($familiaProfesional->ciclos as $ciclo)
+                <p>{{ $ciclo->codigo }} · {{ $ciclo->nombre }}</p>
+            @empty
+                <p>Esta familia no tiene ciclos.</p>
+            @endforelse
+
             <div class="flex gap-3 pt-2">
                 @auth
                     <x-sendit.boton :href="route('familias-profesionales.edit', $id)">
