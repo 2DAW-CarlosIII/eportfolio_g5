@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('estudiante_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('modulo_formativo_id')->constrained('modulos_formativos')->cascadeOnDelete();
-            $table->unique(['estudiante_id', 'modulo_formativo_id']);
             $table->timestamps();
+            $table->unique(['estudiante_id', 'modulo_formativo_id']);
         });
     }
 

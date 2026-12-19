@@ -15,13 +15,13 @@ class MatriculaSeeder extends Seeder
      */
     public function run(): void
     {
-        $cicloId = CicloFormativo::where('codigo', 'DAPW3')->first()->id;
+        $cicloId = CicloFormativo::where('codigo', 'DAPW3')->value('id');
         $segundoDAPW3 = ModuloFormativo::where('ciclo_formativo_id', $cicloId)->where('curso_escolar', 'SEGUNDO')->pluck('id');
         $primeroDAPW3 = ModuloFormativo::where('ciclo_formativo_id', $cicloId)->where('curso_escolar', 'PRIMERO')->pluck('id');
 
-        User::where('id', 1)->first()->modulosMatriculados()->attach($segundoDAPW3);
-        User::where('id', 2)->first()->modulosMatriculados()->attach($primeroDAPW3);
-        User::where('id', 3)->first()->modulosMatriculados()->attach($primeroDAPW3);
-        User::where('id', 4)->first()->modulosMatriculados()->attach($primeroDAPW3);
+        User::find(1)->modulosMatriculados()->attach($segundoDAPW3);
+        User::find(2)->modulosMatriculados()->attach($primeroDAPW3);
+        User::find(3)->modulosMatriculados()->attach($primeroDAPW3);
+        User::find(4)->modulosMatriculados()->attach($primeroDAPW3);
     }
 }
