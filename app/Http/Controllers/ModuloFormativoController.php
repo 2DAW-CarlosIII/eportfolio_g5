@@ -14,7 +14,7 @@ class ModuloFormativoController extends Controller
 {
     public function index(Request $request): View
     {
-        $consulta = ModuloFormativo::orderBy('nombre');
+        $consulta = ModuloFormativo::with('ciclo')->orderBy('nombre');
 
         if ($request->filled('curso')) {
             $consulta->where('curso_escolar', $request->string('curso'));
@@ -27,7 +27,7 @@ class ModuloFormativoController extends Controller
     
     public function show(int $id): View
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
+        $moduloFormativo = ModuloFormativo::with('ciclo')->findOrFail($id);
 
         $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
 
