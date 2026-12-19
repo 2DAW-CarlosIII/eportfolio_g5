@@ -1,7 +1,7 @@
 <x-layout :titulo="'Vista detalle Ciclos Formativos' . $cicloFormativo->id">
     @isset($cicloFormativo)
-        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            <x-tarjeta-ciclo-formativo-detalle :cicloFormativo="$cicloFormativo" :familia="$familia"/>
+        <ul class="grid grid-cols-1 gap-4 w-auto">
+            <x-tarjeta-ciclo-formativo-detalle :cicloFormativo="$cicloFormativo" :familia="$cicloFormativo->familia" :modulos="$cicloFormativo->modulos"/>
         </ul>
     @endisset
 </x-layout>
