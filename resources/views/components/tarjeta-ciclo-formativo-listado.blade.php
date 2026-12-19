@@ -12,6 +12,7 @@
                 'text-orange-700' => $cicloFormativo->grado === 'superior',
             ])>{{ $cicloFormativo->grado }}
             </div>
+            <p><strong>Familia profesional:</strong> {{ $cicloFormativo->familia->nombre }}</p>
 
             <div class="flex gap-3 pt-2">
                 <x-sendit.boton :href="route('ciclos-formativos.show', $cicloFormativo->id)">

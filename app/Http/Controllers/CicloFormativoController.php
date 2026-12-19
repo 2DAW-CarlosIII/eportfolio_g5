@@ -7,13 +7,12 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Models\CicloFormativo;
-use App\Models\FamiliaProfesional;
 
 class CicloFormativoController extends Controller
 {
     public function index(Request $request): View {
 
-    $consulta = CicloFormativo::orderBy('nombre');
+    $consulta = CicloFormativo::with('familia')->orderBy('nombre');
 
     if($request->filled('texto')) {
         $consulta->where('nombre', 'like', "%{$request->input('texto')}%")->orWhere('descripcion', 'like', "%{$request->input('texto')}%");
@@ -28,12 +27,12 @@ class CicloFormativoController extends Controller
 
     public function show(int $id): View {
 
-        $cicloFormativo = CicloFormativo::findOrFail($id);
-        $familia = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
+        $cicloFormativo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
 
         return view('ciclos-formativos.show', [
             'cicloFormativo' => $cicloFormativo,
-            'familia' => $familia,
+            'familia' => $cicloFormativo->familia,
+            'modulos' => $cicloFormativo->modulos
         ]);
     }
 
@@ -42,12 +41,11 @@ class CicloFormativoController extends Controller
     }
 
     public function edit(int $id): View {
-        $cicloFormativo = CicloFormativo::findOrFail($id);
-        $familia = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
+        $cicloFormativo = CicloFormativo::with('familia')->findOrFail($id);
 
         return view('ciclos-formativos.edit', [
             'cicloFormativo' => $cicloFormativo,
-            'familia' => $familia,
+            'familia' => $cicloFormativo->familia,
         ]);
     }
 

@@ -12,7 +12,7 @@
     @csrf
     @if ($metodo) @method($metodo) @endif
 
-    <div>
+        <div>
             <label for="codigo_familia" class="block font-semibold">Codigo Familia</label>
             <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $codigoFamilia ?? '') }}"
                 @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_familia')])>
@@ -58,7 +58,7 @@
             @error('descripcion')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+            </textarea>
         </div>
-
-    <button type="submit">{{ $boton }}</button>
+        <button type="submit">{{ $boton }}</button>
 </form>
