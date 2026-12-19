@@ -7,19 +7,19 @@
 
 <div class="space-y-4">
     <div class="border-b border-gray-300 pb-4">
-        <label for="codigo_ciclo" class="block font-medium">Código del ciclo:</label>
-        <input
-            type="text"
-            id="codigo_ciclo"
-            name="codigo_ciclo"
-            value="{{ old('codigo_ciclo', $codigoCiclo ?? data_get($moduloFormativo, 'codigo_ciclo', '')) }}"
-            required
-            @class(['mt-1 block w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo'), 'border-gray-300' => ! $errors->has('codigo_ciclo')])
-        >
-        @error('codigo_ciclo')
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
-    </div>
+    <label for="codigo_ciclo" class="block font-medium">Código del ciclo:</label>
+    <input
+        type="text"
+        id="codigo_ciclo"
+        name="codigo_ciclo"
+        value="{{ old('codigo_ciclo', data_get($moduloFormativo, 'ciclo.codigo', $codigoCiclo ?? data_get($moduloFormativo, 'codigo_ciclo', ''))) }}"
+        required
+        @class(['mt-1 block w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo'), 'border-gray-300' => ! $errors->has('codigo_ciclo')])
+    >
+    @error('codigo_ciclo')
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+</div>
 
     <div class="border-b border-gray-300 pb-4">
         <label for="nombre" class="block font-medium">Nombre:</label>
