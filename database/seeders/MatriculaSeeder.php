@@ -4,9 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\CicloFormativo;
 use App\Models\ModuloFormativo;
 use App\Models\User;
-use App\Models\CicloFormativo;
 
 class MatriculaSeeder extends Seeder
 {
@@ -15,13 +15,16 @@ class MatriculaSeeder extends Seeder
      */
     public function run(): void
     {
-        $cicloId = CicloFormativo::where('codigo', 'DAPW3')->value('id');
-        $segundoDAPW3 = ModuloFormativo::where('ciclo_formativo_id', $cicloId)->where('curso_escolar', 'SEGUNDO')->pluck('id');
-        $primeroDAPW3 = ModuloFormativo::where('ciclo_formativo_id', $cicloId)->where('curso_escolar', 'PRIMERO')->pluck('id');
+        $ciclosFormativosIds = CicloFormativo::where('codigo', 'DAPW3')->value('id');
+        
+        $modulosFormativosDAPW3PrimerCurso = ModuloFormativo::where('ciclo_formativo_id', $ciclosFormativosIds)->where('curso_escolar', 'PRIMERO')->pluck('id');
+        
+        $modulosFormativosDAPW3SegundoCurso = ModuloFormativo::where('ciclo_formativo_id', $ciclosFormativosIds)->where('curso_escolar', 'SEGUNDO')->pluck('id');
 
-        User::find(1)->modulosMatriculados()->attach($segundoDAPW3);
-        User::find(2)->modulosMatriculados()->attach($primeroDAPW3);
-        User::find(3)->modulosMatriculados()->attach($primeroDAPW3);
-        User::find(4)->modulosMatriculados()->attach($primeroDAPW3);
+        User::where('id', 1)->first()->modulosMatriculados()->attach($modulosFormativosDAPW3SegundoCurso);
+        User::where('id', 2)->first()->modulosMatriculados()->attach($modulosFormativosDAPW3PrimerCurso);
+        User::where('id', 3)->first()->modulosMatriculados()->attach($modulosFormativosDAPW3PrimerCurso);
+        User::where('id', 4)->first()->modulosMatriculados()->attach($modulosFormativosDAPW3PrimerCurso);
+        
     }
 }

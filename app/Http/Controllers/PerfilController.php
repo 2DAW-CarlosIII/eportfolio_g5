@@ -4,20 +4,21 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\View\View;
 
 class PerfilController extends Controller
 {
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Request $request, $id = null): View
-    {   
-        if ($id === null) {
-            $usuarioActual = auth()->user()->load('modulosMatriculados');
+    public function __invoke(Request $request, $id = null)
+    {
+        if ($id == null) {
+            $usuario = auth()->user();
+            $usuario?->load('modulosMatriculados');
         } else {
-            $usuarioActual = User::with('modulosMatriculados')->findOrFail($id);
+            $usuario = User::with('modulosMatriculados')->findOrFail($id);
         }
-        return view('perfil', ['id' => $id, 'usuarioActual' => $usuarioActual]);
+        
+        return view('perfil', ['id' => $id, 'usuario' => $usuario]);
     }
 }

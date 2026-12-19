@@ -1,24 +1,24 @@
 <x-layout :id="$id">
     <h1>Perfil</h1>
-    <p> 
+    <p class="text-3xl"> 
         @isset($id)
             Perfil del usuario {{ $id }}
         @else
             Mi perfil 
         @endisset
     </p>
-
-    @if ($usuarioActual)
-        <p>Nombre: {{ $usuarioActual->name }}</p>
-
-        <h3 class="font-semibold">Módulos matriculados</h3>    
-
-        <ul>
-            @forelse ($usuarioActual->modulosMatriculados as $modulo)
+    @if($usuario)
+        <p>Nombre de usuario: {{ $usuario->name }}</p>
+        <br>
+        <h2 class="text-2xl">Lista de módulos matriculados: </h2>
+        <br>
+        <ul class="list-disc list-inside">
+            @foreach ($usuario->modulosMatriculados as $modulo)
                 <li>{{ $modulo->nombre }}</li>
-            @empty
-                <li>Todavía no tiene módulos matriculados.</li>
-            @endforelse
+            @endforeach
         </ul>
+    @else
+        <p>No se inició sesión.</p>
     @endif
+    
 </x-layout>
